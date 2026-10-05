@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Studio - MD Reader Pro</title>
+  <link rel="stylesheet" href="../lib/katex.min.css">
+  <link rel="stylesheet" href="../content/content.css">
+  <style>
+    /* Studio-specific overrides */
+    #md-studio-editor-pane {
+      display: none;
+      width: 50%;
+      height: calc(100vh - var(--topbar-height));
+      position: sticky;
+      top: var(--topbar-height);
+      background: var(--md-surface);
+      border-right: 1px solid var(--md-border);
+      flex-direction: column;
+    }
+
+    #md-reader-app.split-view #md-studio-editor-pane {
+      display: flex;
+    }
+
+    #md-studio-textarea {
+      flex: 1;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--md-code-text);
+      font-family: var(--code-font-family);
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding: 20px;
+      box-sizing: border-box;
+      resize: none;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Standard lib bundle -->
+  <script src="../lib/marked.min.js"></script>
+  <script src="../lib/prism.min.js"></script>
+  <script src="../lib/prism-python.min.js"></script>
+  <script src="../lib/prism-bash.min.js"></script>
+  <script src="../lib/prism-json.min.js"></script>
+  <script src="../lib/katex.min.js"></script>
+  <script src="../content/content.js"></script>
+</body>
+</html>

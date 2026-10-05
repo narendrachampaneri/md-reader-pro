@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Reader Pro",
+  "version": "1.0.0",
+  "description": "Rich local and web Markdown viewer with auto-refresh, outline, custom CSS, font styling, diagrams, and plugins.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Markdown Reader Pro"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*",
+        "*://*/*"
+      ],
+      "js": [
+        "lib/marked.min.js",
+        "lib/prism.min.js",
+        "lib/prism-python.min.js",
+        "lib/prism-bash.min.js",
+        "lib/prism-json.min.js",
+        "lib/katex.min.js",
+        "content/content.js"
+      ],
+      "css": [
+        "lib/katex.min.css",
+        "content/content.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/*",
+        "content/*",
+        "icons/*",
+        "viewer/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

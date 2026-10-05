@@ -1,0 +1,22 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Screen recordings / media dumps
+*.mp4
+*.mkv
+*.mov
+
+# Temporary & Log files
+*.log
+*.tmp
+
+# IDE & Editor folders
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

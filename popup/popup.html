@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MD Reader Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-brand">
+        <svg class="popup-logo" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="7" fill="url(#popGrad)"/>
+          <path d="M7 23V9L12 15L17 9V23M21 16L24.5 19.5L28 16M24.5 10V19" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="popGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#0284c7"/>
+              <stop offset="1" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div class="popup-title">MD Reader Pro</div>
+          <div class="popup-sub">Universal Markdown Viewer</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-open-studio" title="Open Markdown Studio Workspace">🚀</button>
+    </div>
+
+    <!-- Quick Action Bar -->
+    <div class="action-grid">
+      <button class="action-card" id="btn-force-render">
+        <span class="action-icon">👁️</span>
+        <span class="action-text">Render Current Tab</span>
+      </button>
+      <button class="action-card" id="btn-open-file">
+        <span class="action-icon">📂</span>
+        <span class="action-text">Open .md File</span>
+      </button>
+    </div>
+    <input type="file" id="popup-file-input" accept=".md,.markdown,.mdown,.txt" style="display:none;" />
+
+    <!-- Feature Checklist (from image) -->
+    <div class="features-list">
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">All Built-in Markdown Plugins</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Auto-generate Outline</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Auto-refresh Document</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Center Document Content</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Custom Content Width</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Custom CSS</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Adjust Font</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Folder Directory</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">Markdown plugin options</span>
+      </div>
+      <div class="feature-item">
+        <span class="feat-check">✓</span>
+        <span class="feat-label">More Features in Development</span>
+      </div>
+    </div>
+
+    <!-- Local Files Notice Banner -->
+    <div class="notice-banner">
+      <div class="notice-title">💡 For Local <code>file:///</code> Markdown Files:</div>
+      <div class="notice-desc">Chrome requires enabling <b>"Allow access to file URLs"</b> on the extension details page.</div>
+      <button class="btn-link" id="btn-open-extensions">Open Chrome Extension Settings ↗</button>
+    </div>
+
+    <div class="popup-footer">
+      <span>v1.0.0 • Offline Ready</span>
+      <span style="color:#22c55e;">● Ready</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
