@@ -20,3 +20,14 @@ desktop.ini
 *.njsproj
 *.sln
 *.sw?
+
+# Build & Package artifacts
+node_modules/
+dist/
+build/
+coverage/
+*.crx
+*.zip
+.env
+.env.*
+

@@ -20,16 +20,24 @@
     "default_title": "Markdown Reader Pro"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
   ],
   "content_scripts": [
     {
       "matches": [
         "file:///*",
-        "*://*/*"
+        "*://*/*.md",
+        "*://*/*.markdown",
+        "*://*/*.mdown",
+        "*://*/*.mkd",
+        "*://raw.githubusercontent.com/*",
+        "*://gist.githubusercontent.com/*"
       ],
       "js": [
         "lib/marked.min.js",
+        "lib/purify.min.js",
         "lib/prism.min.js",
         "lib/prism-python.min.js",
         "lib/prism-bash.min.js",
@@ -48,9 +56,8 @@
     {
       "resources": [
         "lib/*",
-        "content/*",
-        "icons/*",
-        "viewer/*"
+        "content/content.css",
+        "icons/*"
       ],
       "matches": ["<all_urls>"]
     }

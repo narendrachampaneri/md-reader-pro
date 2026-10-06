@@ -1,0 +1,30 @@
+{
+  "name": "md-reader-pro",
+  "version": "1.0.0",
+  "description": "Rich local and web Markdown viewer extension for Google Chrome with offline KaTeX, Prism, Mermaid diagrams, and modern Studio view.",
+  "main": "content/content.js",
+  "scripts": {
+    "test": "echo \"Ready for regression tests\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/narendrachampaneri/md-reader-pro.git"
+  },
+  "keywords": [
+    "markdown",
+    "chrome-extension",
+    "markdown-viewer",
+    "katex",
+    "prismjs",
+    "mermaid",
+    "manifest-v3"
+  ],
+  "author": "Narendra Champaneri",
+  "license": "MIT",
+  "dependencies": {
+    "dompurify": "^3.1.6",
+    "katex": "^0.16.9",
+    "marked": "^12.0.0",
+    "prismjs": "^1.29.0"
+  }
+}

@@ -6,47 +6,110 @@
   <title>Markdown Studio - MD Reader Pro</title>
   <link rel="stylesheet" href="../lib/katex.min.css">
   <link rel="stylesheet" href="../content/content.css">
-  <style>
-    /* Studio-specific overrides */
-    #md-studio-editor-pane {
-      display: none;
-      width: 50%;
-      height: calc(100vh - var(--topbar-height));
-      position: sticky;
-      top: var(--topbar-height);
-      background: var(--md-surface);
-      border-right: 1px solid var(--md-border);
-      flex-direction: column;
-    }
-
-    #md-reader-app.split-view #md-studio-editor-pane {
-      display: flex;
-    }
-
-    #md-studio-textarea {
-      flex: 1;
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--md-code-text);
-      font-family: var(--code-font-family);
-      font-size: 13.5px;
-      line-height: 1.6;
-      padding: 20px;
-      box-sizing: border-box;
-      resize: none;
-      outline: none;
-    }
-  </style>
+  <link rel="stylesheet" href="viewer.css">
 </head>
-<body>
-  <!-- Standard lib bundle -->
+<body class="md-studio-body" data-theme="dark">
+
+  <!-- Studio Topbar Header -->
+  <header id="md-studio-header">
+    <div class="studio-header-left">
+      <div class="studio-brand">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="7" fill="url(#studioGrad)"/>
+          <path d="M7 23V9L12 15L17 9V23M21 16L24.5 19.5L28 16M24.5 10V19" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="studioGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0284c7"/>
+              <stop offset="1" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>MD Studio</span>
+        <span class="studio-badge">PRO</span>
+      </div>
+
+      <input type="text" id="studio-filename" class="studio-filename-input" value="Untitled.md" title="Rename Document" />
+    </div>
+
+    <div class="studio-header-center">
+      <!-- View Modes -->
+      <div class="studio-btn-group">
+        <button class="studio-group-btn" id="studio-view-editor" title="Editor Only">Editor</button>
+        <button class="studio-group-btn active" id="studio-view-split" title="Split View (50/50)">Split</button>
+        <button class="studio-group-btn" id="studio-view-preview" title="Preview Only">Preview</button>
+      </div>
+    </div>
+
+    <div class="studio-header-right">
+      <button class="studio-btn" id="studio-btn-open" title="Open Local Markdown File (Ctrl+O)">
+        <span>📂</span>
+        <span class="btn-label">Open</span>
+      </button>
+
+      <button class="studio-btn primary" id="studio-btn-save" title="Save to Disk (Ctrl+S)">
+        <span>💾</span>
+        <span class="btn-label">Save</span>
+      </button>
+
+      <button class="studio-btn" id="studio-btn-download" title="Download .md File">
+        <span>📥</span>
+        <span class="btn-label">Download</span>
+      </button>
+
+      <button class="studio-btn" id="studio-btn-export" title="Export as Standalone HTML">
+        <span>🌐</span>
+        <span class="btn-label">HTML</span>
+      </button>
+
+      <button class="studio-btn" id="studio-btn-print" title="Print to PDF">
+        <span>🖨️</span>
+      </button>
+
+      <button class="studio-btn" id="studio-btn-theme" title="Switch Theme">
+        <span>🌙</span>
+        <span class="btn-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Split-Pane Workspace -->
+  <main id="md-studio-workspace">
+    <!-- Left Pane: Editor -->
+    <section id="md-studio-editor-pane">
+      <div class="studio-line-numbers" id="md-studio-line-numbers"></div>
+      <textarea id="md-studio-textarea" placeholder="Type Markdown here..." spellcheck="false"></textarea>
+    </section>
+
+    <!-- Right Pane: Live Preview -->
+    <section id="md-studio-preview-pane">
+      <article id="md-studio-preview-article" class="md-reader-article"></article>
+    </section>
+  </main>
+
+  <!-- Bottom Status Bar -->
+  <footer id="md-studio-footer">
+    <div class="studio-footer-left">
+      <div class="studio-status-item" id="studio-stat-words">📝 0 words</div>
+      <div class="studio-status-item" id="studio-stat-chars">🔤 0 chars</div>
+      <div class="studio-status-item" id="studio-stat-lines">📄 1 lines</div>
+      <div class="studio-status-item" id="studio-stat-cursor">Ln 1, Col 1</div>
+    </div>
+
+    <div class="studio-footer-right">
+      <div class="studio-status-item studio-sync-status" id="studio-stat-sync">✓ Ready</div>
+      <div class="studio-status-item">UTF-8</div>
+      <div class="studio-status-item">GFM Markdown</div>
+    </div>
+  </footer>
+
+  <!-- Bundled Core Engines -->
   <script src="../lib/marked.min.js"></script>
+  <script src="../lib/purify.min.js"></script>
   <script src="../lib/prism.min.js"></script>
   <script src="../lib/prism-python.min.js"></script>
   <script src="../lib/prism-bash.min.js"></script>
   <script src="../lib/prism-json.min.js"></script>
   <script src="../lib/katex.min.js"></script>
-  <script src="../content/content.js"></script>
+  <script src="viewer.js"></script>
 </body>
 </html>

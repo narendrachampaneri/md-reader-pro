@@ -48,8 +48,8 @@ You can also adjust:
 | **Marked Parser** | Full GFM | < 5ms | ✅ Yes |
 | **Syntax Highlighting** | Prism.js | Instant | ✅ Yes |
 | **LaTeX / Math** | KaTeX | High-speed | ✅ Yes |
-| **Mermaid Charts** | Mermaid v10 | Client-side SVG | ✅ Yes |
-| **Live Sync** | Polling | Seamless | ✅ Yes |
+| **SVG Diagrams** | Flowcharts & Sequence | Instant SVG | ✅ Yes |
+| **Live Sync** | Adaptive Polling | Seamless | ✅ Yes |
 
 ---
 

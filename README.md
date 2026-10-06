@@ -20,21 +20,30 @@
 
 ## ✨ Features
 
-- 📑 **All Built-in Markdown Plugins**: Full GitHub Flavored Markdown (GFM tables, interactive task lists, strikethrough), Prism.js syntax highlighting with copy buttons, KaTeX math/LaTeX formulas (`$...$` and `$$...$$`), Mermaid diagrams, markdown emoji shortcuts (`:rocket:`, `:white_check_mark:`), and Obsidian/GitHub callouts (`[!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!CAUTION]`).
-- 🧭 **Auto-generate Outline**: Dynamic Table of Contents sidebar with hierarchical indentation, live scrollspy tracking, and real-time search filter.
-- 🔄 **Auto-refresh Document**: Live synchronization that watches local files on disk. Save your `.md` file in any code editor, and Chrome instantly re-renders without losing your scroll position.
+- 📑 **All Built-in Markdown Plugins**: Full GitHub Flavored Markdown (GFM tables, interactive task lists, strikethrough), Prism.js syntax highlighting with copy buttons, KaTeX math/LaTeX formulas (`$...$` and `$$...$$`), client-side SVG flowcharts and sequence diagrams, markdown emoji shortcuts (`:rocket:`, `:white_check_mark:`), and Obsidian/GitHub callouts (`[!NOTE]`, `[!TIP]`, `[!WARNING]`, `[!CAUTION]`).
+- 🧭 **Auto-generate Outline**: Dynamic Table of Contents sidebar with deterministic heading slugs, anchor link clipboard copying, and leak-free scrollspy tracking.
+- 🔄 **Adaptive Auto-refresh**: Live polling synchronization for open documents that automatically pauses when tabs are hidden (via Page Visibility API) to save battery and CPU.
+- 🛠️ **Markdown Studio Workspace**: Standalone split-pane editor with synchronized scrolling, live preview, line numbers gutter, and native Open/Save file operations.
 - 📐 **Center Document Content**: Instant toggle between centered reading mode and left-aligned document flow.
 - 📏 **Custom Content Width**: Smooth slider from 550px to 1600px with live pixel readout and presets.
 - 🎨 **Custom CSS**: Built-in CSS editor with instant live styling injection.
-- 🔤 **Adjust Font**: Choose from System Sans, Inter / Modern, Elegant Serif, Developer Monospace, and Dyslexic Friendly, with real-time sliders for font size and line height.
-- 📂 **Folder & File Directory**: View file path breadcrumbs, pick and open any local markdown file with a single click, drag-and-drop any `.md` file into the window, and access recent documents.
-- ⚙️ **Markdown Plugin Options**: Granular toggle switches in the Settings drawer for highlighting, math, mermaid, emojis, callouts, and code copy buttons.
+- 🔤 **Adjust Font**: Choose from System Sans, Inter / Modern, Elegant Serif, Developer Monospace, and Casual / Friendly, with real-time sliders for font size and line height.
+- 📂 **Files & Recent Documents**: Pick and open any local markdown file with a single click, drag-and-drop any `.md` file into the reader, and access recent documents safely.
+- ⚙️ **Markdown Plugin Options**: Granular toggle switches in the Settings drawer for highlighting, math, diagrams, emojis, callouts, and code copy buttons.
 - 🚀 **More Features**:
   - 6 Themes: **GitHub Dark**, **GitHub Light**, **Dracula**, **Sepia**, **Cyberpunk Neon**, and **Nord**.
   - View Modes: **Rendered HTML**, **Raw Markdown Source**, and **Side-by-Side Split View**.
   - Document Analytics Bar: Word count, character count, and estimated reading time.
   - Export Suite: **Print to PDF** (`@media print`), **Standalone HTML Export**, and Clipboard tools.
-  - In-document search (`Ctrl+F`).
+  - In-document search with 150ms debouncing (`Ctrl+F`).
+
+---
+
+## 🔐 Privacy & Security
+
+- **100% Local & Offline**: MD Reader Pro processes all Markdown entirely inside your browser. No document contents are ever sent or uploaded to any external server.
+- **Battle-Tested Sanitization**: All parsed Markdown is sanitized via **DOMPurify 3.1** before insertion into the DOM, neutralizing malicious scripts, event handlers, and XSS exploits from untrusted documents.
+- **Least-Privilege Manifest**: The extension only injects on local Markdown files (`file:///*`) and targeted Markdown hosts/extensions, keeping your everyday web browsing completely untouched.
 
 ---
 
@@ -42,6 +51,7 @@
 
 ```
 ├── manifest.json         # Chrome Extension Manifest V3
+├── package.json          # Dependency metadata & extension manifest
 ├── LICENSE               # MIT Open Source License
 ├── README.md             # Project documentation
 ├── sample.md             # Feature showcase demo file
@@ -54,9 +64,12 @@
 │   ├── popup.css
 │   └── popup.js
 ├── viewer/
-│   └── viewer.html       # Standalone Markdown Studio workspace
+│   ├── viewer.html       # Standalone Markdown Studio workspace
+│   ├── viewer.css        # Studio split-pane layout styling
+│   └── viewer.js         # Studio editor & live sync controller
 └── lib/
     ├── marked.min.js     # GFM Markdown parser
+    ├── purify.min.js     # DOMPurify 3.1 HTML sanitizer
     ├── prism.min.js      # Core syntax highlighter
     ├── prism-*.min.js    # Language definitions (Python, Bash, JSON)
     ├── katex.min.js      # LaTeX / Math rendering
@@ -69,7 +82,7 @@
 
 ### Step 1: Clone or Download
 ```bash
-git clone https://github.com/<your-username>/md-reader-pro.git
+git clone https://github.com/narendrachampaneri/md-reader-pro.git
 ```
 
 ### Step 2: Load Unpacked in Google Chrome
@@ -93,6 +106,8 @@ Simply drag any `.md` file (or [`sample.md`](sample.md)) into your Chrome browse
 file:///C:/path/to/your/document.md
 ```
 
+Or open the **Markdown Studio** directly from the extension popup for the full interactive split-pane editing experience!
+
 ---
 
 ## 🤝 Contributing
@@ -109,3 +124,4 @@ Contributions, issues, and feature requests are welcome!
 ## 📄 License
 
 Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
+

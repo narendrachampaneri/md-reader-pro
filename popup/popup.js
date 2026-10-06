@@ -2,14 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Force Render Current Tab
   document.getElementById('btn-force-render')?.addEventListener('click', () => {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-      if (tabs[0]?.id) {
-        chrome.tabs.sendMessage(tabs[0].id, { action: 'toggle-render' }, (res) => {
-          if (chrome.runtime.lastError) {
-            // Content script wasn't injected yet, inject programmatically
-            chrome.scripting?.executeScript({
-              target: { tabId: tabs[0].id },
+      const activeTab = tabs[0];
+      if (!activeTab?.id) return;
+
+      chrome.tabs.sendMessage(activeTab.id, { action: 'toggle-render' }, (res) => {
+        if (chrome.runtime.lastError || !res?.success) {
+          // Content script wasn't injected yet, inject programmatically via activeTab + scripting
+          if (chrome.scripting) {
+            chrome.scripting.executeScript({
+              target: { tabId: activeTab.id },
               files: [
                 'lib/marked.min.js',
+                'lib/purify.min.js',
                 'lib/prism.min.js',
                 'lib/prism-python.min.js',
                 'lib/prism-bash.min.js',
@@ -17,15 +21,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 'lib/katex.min.js',
                 'content/content.js'
               ]
+            }, () => {
+              chrome.scripting.insertCSS({
+                target: { tabId: activeTab.id },
+                files: ['lib/katex.min.css', 'content/content.css']
+              }, () => {
+                // Ensure rendered after scripts are loaded
+                chrome.tabs.sendMessage(activeTab.id, { action: 'toggle-render' }, () => {
+                  window.close();
+                });
+              });
             });
-            chrome.scripting?.insertCSS({
-              target: { tabId: tabs[0].id },
-              files: ['lib/katex.min.css', 'content/content.css']
-            });
+          } else {
+            window.close();
           }
+        } else {
           window.close();
-        });
-      }
+        }
+      });
     });
   });
 
