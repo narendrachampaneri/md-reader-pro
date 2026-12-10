@@ -69,6 +69,7 @@
   let autoRefreshTimer = null;
   let activeHeadingId = null;
   let scrollspyObserver = null;
+  let openSearch = null;
 
   // Comprehensive Markdown Emoji Mapping
   const EMOJI_MAP = {
@@ -544,7 +545,7 @@
       });
 
       // Protect inline math: $...$ (ensure not preceded by backslash and non-empty)
-      processed = processed.replace(/(^|[^\\])\$([^\$\n\s][^\$\n]*?)\$/g, (match, prefix, formula) => {
+      processed = processed.replace(/(^|[^\\])\$([^\$\n\s][^\$\n]*?)\$/gm, (match, prefix, formula) => {
         const id = mathInlines.length;
         mathInlines.push(formula);
         return `${prefix}%%KATEX_INLINE_${id}%%`;
@@ -601,7 +602,7 @@
 
     // E. Post-process Obsidian / GitHub Callouts
     if (settings.plugins.callouts) {
-      html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|TODO)\]<br>([\s\S]*?)<\/blockquote>/gi, (match, type, content) => {
+      html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|TODO)\]<br\s*\/?>([\s\S]*?)<\/p>\s*<\/blockquote>/gi, (match, type, content) => {
         const t = type.toLowerCase();
         const icons = { note: 'ℹ️', tip: '💡', important: '⭐', warning: '⚠️', caution: '🛑', info: 'ℹ️', todo: '📌' };
         return `
@@ -610,7 +611,7 @@
               <span>${icons[t] || 'ℹ️'}</span>
               <span>${type}</span>
             </div>
-            <p>${content}
+            <p>${content}</p>
           </div>
         `;
       });
@@ -1110,15 +1111,21 @@
         .then(res => {
           if (!res.ok) return null;
           const ct = res.headers.get('content-type') || '';
-          if (ct.includes('text/html') && window.location.protocol.startsWith('http')) return null;
+          if (ct.includes('text/html')) return null;
           return res.text();
+        })
+        .then(text => {
+          if (text && /^\s*<!DOCTYPE\s|^\s*<html[\s>]/i.test(text)) return null;
+          return text;
         })
         .then(newContent => {
           if (newContent && newContent !== originalRawMarkdown) {
-            const scrollRatio = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight || 1);
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollRatio = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
             originalRawMarkdown = newContent;
             renderMarkdown(newContent);
-            const targetY = scrollRatio * (document.documentElement.scrollHeight - window.innerHeight);
+            const newScrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const targetY = newScrollableHeight > 0 ? scrollRatio * newScrollableHeight : 0;
             window.scrollTo(0, targetY);
             showToast('Document refreshed (live sync)');
           }
@@ -1172,7 +1179,8 @@
       styleTag.id = 'md-reader-custom-css-tag';
       document.head.appendChild(styleTag);
     }
-    styleTag.textContent = settings.customCss || '';
+    const safeCss = (settings.customCss || '').replace(/<\/style/gi, '<\\/style');
+    styleTag.textContent = safeCss;
   }
 
   // 13. Lightbox Functionality
@@ -1518,7 +1526,7 @@
           docTitle.title = file.name;
         }
         renderMarkdown(content);
-        saveRecentFile(file.name, 'file://' + file.name);
+        saveRecentFile(file.name, file.name);
         const recentList = document.getElementById('md-recent-list');
         if (recentList) recentList.innerHTML = renderRecentFilesList();
         showToast(`Loaded ${file.name}`);
@@ -1534,6 +1542,7 @@
 
     const safeCustomCss = (settings.customCss || '').replace(/<\/style/gi, '<\\/style');
     const sanitizedBody = sanitizeHtml(article.innerHTML);
+    const safeFontFamily = (document.documentElement.style.getPropertyValue('--content-font-family') || 'sans-serif').replace(/[<>"';{}\\]/g, '');
 
     const fullHtml = `<!DOCTYPE html>
 <html lang="en">
@@ -1542,9 +1551,9 @@
   <title>${escapeHtml(getDocTitle())}</title>
   <style>
     body {
-      font-family: ${document.documentElement.style.getPropertyValue('--content-font-family') || 'sans-serif'};
-      font-size: ${settings.fontSize}px;
-      line-height: ${settings.lineHeight};
+      font-family: ${safeFontFamily};
+      font-size: ${parseInt(settings.fontSize, 10) || 16}px;
+      line-height: ${parseFloat(settings.lineHeight) || 1.65};
       color: #1f2937;
       background: #ffffff;
       padding: 40px 20px;
@@ -1596,7 +1605,7 @@
     let currentMatchIndex = -1;
     let searchDebounceTimer = null;
 
-    window.openSearch = () => {
+    openSearch = () => {
       searchBar?.classList.add('visible');
       searchInput?.focus();
       searchInput?.select();
@@ -1639,13 +1648,14 @@
       if (!article) return;
 
       const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(${escapedTerm})`, 'gi');
+      const regex = new RegExp(escapedTerm, 'gi');
       const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, null, false);
       const textNodes = [];
 
       let node;
       while ((node = walker.nextNode())) {
         if (node.parentElement && !['SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(node.parentElement.tagName)) {
+          regex.lastIndex = 0;
           if (regex.test(node.nodeValue)) {
             textNodes.push(node);
           }

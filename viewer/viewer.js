@@ -146,7 +146,7 @@ flowchart LR
       return `\n\n%%KATEX_BLOCK_${id}%%\n\n`;
     });
 
-    processed = processed.replace(/(^|[^\\])\$([^\$\n\s][^\$\n]*?)\$/g, (match, prefix, formula) => {
+    processed = processed.replace(/(^|[^\\])\$([^\$\n\s][^\$\n]*?)\$/gm, (match, prefix, formula) => {
       const id = mathInlines.length;
       mathInlines.push(formula);
       return `${prefix}%%KATEX_INLINE_${id}%%`;
@@ -202,16 +202,16 @@ flowchart LR
     }
 
     // G. Callouts
-    html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]<br>([\s\S]*?)<\/blockquote>/gi, (match, type, content) => {
+    html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|TODO)\]<br\s*\/?>([\s\S]*?)<\/p>\s*<\/blockquote>/gi, (match, type, content) => {
       const t = type.toLowerCase();
-      const icons = { note: 'ℹ️', tip: '💡', important: '⭐', warning: '⚠️', caution: '🛑' };
+      const icons = { note: 'ℹ️', tip: '💡', important: '⭐', warning: '⚠️', caution: '🛑', info: 'ℹ️', todo: '📌' };
       return `
         <div class="md-callout md-callout-${t}">
           <div class="md-callout-header">
             <span>${icons[t] || 'ℹ️'}</span>
             <span>${type}</span>
           </div>
-          <p>${content}
+          <p>${content}</p>
         </div>
       `;
     });
@@ -468,7 +468,15 @@ flowchart LR
   }
 
   function exportHtml() {
-    const content = previewArticle.innerHTML;
+    let content = previewArticle.innerHTML;
+    if (typeof DOMPurify !== 'undefined' && DOMPurify.sanitize) {
+      content = DOMPurify.sanitize(content, {
+        USE_PROFILES: { html: true, svg: true, mathMl: true },
+        ADD_TAGS: ['input', 'mark'],
+        ADD_ATTR: ['target', 'rel', 'checked', 'type'],
+        ALLOW_DATA_ATTR: true
+      });
+    }
     const title = escapeHtml(filenameInput.value.replace(/\.md$/i, ''));
     const fullHtml = `<!DOCTYPE html>
 <html lang="en">
