@@ -163,7 +163,16 @@
 }
 
 /* Base resets when MD Reader is active */
-html.md-reader-active,
+html.md-reader-active {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
 body.md-reader-active {
   margin: 0 !important;
   padding: 0 !important;
@@ -174,8 +183,6 @@ body.md-reader-active {
   line-height: var(--content-line-height) !important;
   height: 100% !important;
   min-height: 100vh !important;
-  overflow-x: hidden !important;
-  scroll-behavior: smooth;
   box-sizing: border-box;
 }
 

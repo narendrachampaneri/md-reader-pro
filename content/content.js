@@ -661,7 +661,10 @@
       const hashTarget = document.getElementById(window.location.hash.substring(1));
       if (hashTarget) {
         requestAnimationFrame(() => {
-          hashTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const topbarHeight = document.getElementById('md-reader-topbar')?.offsetHeight || 65;
+          const scrollEl = document.scrollingElement || document.documentElement;
+          const y = hashTarget.getBoundingClientRect().top + scrollEl.scrollTop - topbarHeight;
+          scrollEl.scrollTo({ top: y, behavior: 'smooth' });
         });
       }
     }
@@ -1030,7 +1033,10 @@
         e.preventDefault();
         const target = document.getElementById(slug);
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const topbarHeight = document.getElementById('md-reader-topbar')?.offsetHeight || 65;
+          const scrollEl = document.scrollingElement || document.documentElement;
+          const y = target.getBoundingClientRect().top + scrollEl.scrollTop - topbarHeight;
+          scrollEl.scrollTo({ top: y, behavior: 'smooth' });
           history.pushState(null, null, '#' + slug);
           setActiveOutlineItem(slug);
         }
