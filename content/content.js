@@ -601,7 +601,7 @@
 
     // E. Post-process Obsidian / GitHub Callouts
     if (settings.plugins.callouts) {
-      html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|TODO)\]<br>([\s\S]*?)<\/blockquote>/gi, (match, type, content) => {
+      html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|INFO|TODO)\]<br\s*\/?>([\s\S]*?)<\/p>\s*<\/blockquote>/gi, (match, type, content) => {
         const t = type.toLowerCase();
         const icons = { note: 'ℹ️', tip: '💡', important: '⭐', warning: '⚠️', caution: '🛑', info: 'ℹ️', todo: '📌' };
         return `
@@ -610,7 +610,7 @@
               <span>${icons[t] || 'ℹ️'}</span>
               <span>${type}</span>
             </div>
-            <p>${content}
+            <p>${content}</p>
           </div>
         `;
       });
@@ -1172,7 +1172,8 @@
       styleTag.id = 'md-reader-custom-css-tag';
       document.head.appendChild(styleTag);
     }
-    styleTag.textContent = settings.customCss || '';
+    const safeCss = (settings.customCss || '').replace(/<\/style/gi, '<\\/style');
+    styleTag.textContent = safeCss;
   }
 
   // 13. Lightbox Functionality
@@ -1518,7 +1519,7 @@
           docTitle.title = file.name;
         }
         renderMarkdown(content);
-        saveRecentFile(file.name, 'file://' + file.name);
+        saveRecentFile(file.name, file.name);
         const recentList = document.getElementById('md-recent-list');
         if (recentList) recentList.innerHTML = renderRecentFilesList();
         showToast(`Loaded ${file.name}`);
@@ -1639,13 +1640,14 @@
       if (!article) return;
 
       const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(${escapedTerm})`, 'gi');
+      const regex = new RegExp(escapedTerm, 'gi');
       const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT, null, false);
       const textNodes = [];
 
       let node;
       while ((node = walker.nextNode())) {
         if (node.parentElement && !['SCRIPT', 'STYLE', 'CODE', 'PRE'].includes(node.parentElement.tagName)) {
+          regex.lastIndex = 0;
           if (regex.test(node.nodeValue)) {
             textNodes.push(node);
           }
