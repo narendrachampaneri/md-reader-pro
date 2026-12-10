@@ -718,6 +718,7 @@ body.md-reader-active {
   margin-bottom: 0.6em;
   color: var(--md-text);
   position: relative;
+  scroll-margin-top: calc(var(--topbar-height, 56px) + 16px);
 }
 
 #md-reader-article h1 {

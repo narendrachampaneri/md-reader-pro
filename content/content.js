@@ -655,6 +655,16 @@
         img.addEventListener('click', () => openLightbox(img.src));
       });
     }
+
+    // M. Scroll to hash target on initial load
+    if (window.location.hash) {
+      const hashTarget = document.getElementById(window.location.hash.substring(1));
+      if (hashTarget) {
+        requestAnimationFrame(() => {
+          hashTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
   }
 
   // 6. Code Blocks & Syntax Highlighting Enhancement
@@ -1020,9 +1030,7 @@
         e.preventDefault();
         const target = document.getElementById(slug);
         if (target) {
-          const topbarHeight = 65;
-          const y = target.getBoundingClientRect().top + window.pageYOffset - topbarHeight;
-          window.scrollTo({ top: y, behavior: 'smooth' });
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           history.pushState(null, null, '#' + slug);
           setActiveOutlineItem(slug);
         }
